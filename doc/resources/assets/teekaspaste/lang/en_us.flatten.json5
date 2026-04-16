@@ -1,0 +1,8 @@
+{
+  hexdoc: {
+    teekaspaste: {
+      title: "Hex Dummy Book",
+      description: "Hex Dummy addon for Hex Casting",
+    },
+  }
+}

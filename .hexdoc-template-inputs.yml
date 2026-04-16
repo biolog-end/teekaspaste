@@ -1,0 +1,19 @@
+author: artynova
+book_id: "teekaspaste:teekaspastebook"
+default_branch: main
+github_repo: teekaspaste
+gradle_mod_version_key: modVersion
+hexdoc_mod_plugin_classname: teekaspasteModPlugin
+hexdoc_plugin_classname: teekaspastePlugin
+java_lang:
+  ext: java
+  src: java
+java_package: io/github/artynova/teekaspaste
+mod_display_name: Hex Dummy
+modid: teekaspaste
+multiloader: true
+pages_url: https://artynova.github.io/teekaspaste
+pattern_regex:
+  regex: '(?P<is_per_world>register|registerPerWorld)\(HexPattern\.fromAngles\("(?P<signature>[qweasd]+)",\s*HexDir\.(?P<startdir>\w+)\),\s*"(?P<name>[^"]+)"?'
+  per_world_value: registerPerWorld
+pattern_registry: registry/teekaspastePatterns.java

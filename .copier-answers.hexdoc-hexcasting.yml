@@ -1,0 +1,27 @@
+# Changes here will be overwritten by Copier. NEVER EDIT MANUALLY
+# See: https://copier.readthedocs.io/en/stable/configuring/#the-copier-answersyml-file
+_commit: v0.1.11
+_src_path: gh:hexdoc-dev/hexdoc-hexcasting-template
+author: artynova
+book_id: teekaspaste:teekaspastebook
+default_branch: main
+github_repo: teekaspaste
+gradle_mod_version_key: modVersion
+hexdoc_mod_plugin_classname: teekaspasteModPlugin
+hexdoc_plugin_classname: teekaspastePlugin
+java_lang:
+    ext: java
+    src: java
+java_package: io/github/artynova/teekaspaste
+mod_display_name: Hex Dummy
+modid: teekaspaste
+multiloader: true
+package_export_root: doc/src/hexdoc_teekaspaste/_export
+package_name: hexdoc-teekaspaste
+package_slug: hexdoc_teekaspaste
+package_src: doc/src/hexdoc_teekaspaste
+pages_url: https://artynova.github.io/teekaspaste
+pattern_regex:
+    per_world_value: 'true'
+    regex: make\(\s*"(?P<name>[a-zA-Z0-9_\/]+)",\s*(?:new )?(?:ActionRegistryEntry|OperationAction)\(\s*HexPattern\.fromAngles\(\s*"(?P<signature>[aqweds]+)",\s*HexDir.(?P<startdir>\w+)\)
+pattern_registry: registry/teekaspastePatterns.java

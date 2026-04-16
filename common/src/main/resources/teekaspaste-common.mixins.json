@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "io.teeka.teekaspaste.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+  ],
+  "mixins": [
+    "TeekasPasteMixinDatagenMain"
+  ],
+  "plugin": "io.teeka.teekaspaste.mixin.TeekasPasteMixinConfigPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

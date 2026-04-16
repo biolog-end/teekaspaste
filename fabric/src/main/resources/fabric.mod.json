@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "teekaspaste",
+  "version": "${version}",
+  "name": "TeekasPaste",
+  "description": "TeekasPaste - Clipboard import/export for Hex Casting",
+  "authors": [
+    "Teeka"
+  ],
+  "contact": {
+    "homepage": "https://github.com/teeka/teekaspaste",
+    "sources": "https://github.com/teeka/teekaspaste"
+  },
+  "license": "MIT",
+  "icon": "assets/teekaspaste/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [{
+      "adapter": "kotlin",
+      "value": "io.teeka.teekaspaste.fabric.FabricTeekasPaste"
+    }],
+    "client": [{
+      "adapter": "kotlin",
+      "value": "io.teeka.teekaspaste.fabric.FabricTeekasPasteClient"
+    }],
+    "server": [{
+      "adapter": "kotlin",
+      "value": "io.teeka.teekaspaste.fabric.FabricTeekasPasteServer"
+    }],
+    "fabric-datagen": [{
+      "adapter": "kotlin",
+      "value": "io.teeka.teekaspaste.fabric.datagen.FabricTeekasPasteDatagen"
+    }],
+    "modmenu": [{
+      "adapter": "kotlin",
+      "value": "io.teeka.teekaspaste.fabric.FabricTeekasPasteModMenu"
+    }]
+  },
+  "mixins": [
+    "teekaspaste-common.mixins.json",
+    "teekaspaste-fabric.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${versions.minecraft}",
+    "fabricloader": ">=${versions.fabric_loader}",
+    "fabric-api": ">=${versions.fabric_api}",
+    "fabric-language-kotlin": ">=${versions.kotlin_fabric}",
+    "architectury": ">=${versions.architectury}",
+    "hexcasting": ">=${versions.hexcasting}",
+    "cloth-config": ">=${versions.clothConfig}"
+  },
+  "suggests": {
+    "modmenu": ">=${versions.modMenu}"
+  }
+}
