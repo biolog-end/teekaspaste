@@ -17,8 +17,6 @@ dependencies {
 
     modApi(libs.hexcasting.common)
 
-    modApi(libs.clothConfig.common)
-
     libs.mixinExtras.common.also {
         implementation(it)
         annotationProcessor(it)

@@ -40,11 +40,9 @@ teekaspasteModDependencies {
 
     // CurseForge/Modrinth mod dependency metadata
     requires("architectury-api")
-    requires("cloth-config")
     requires(curseforge = "hexcasting", modrinth = "hex-casting")
     requires("fabric-api")
     requires("fabric-language-kotlin")
-    optional("modmenu")
 }
 
 dependencies {
@@ -77,8 +75,8 @@ dependencies {
         annotationProcessor(it)
     }
 
-    modApi(libs.clothConfig.fabric) {
+    // not used by this mod, but Hex Casting needs it in the dev runtime
+    modLocalRuntime(libs.clothConfig.fabric) {
         exclude(group = "net.fabricmc.fabric-api")
     }
-    modImplementation(libs.modMenu)
 }

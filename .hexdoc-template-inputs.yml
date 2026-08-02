@@ -1,4 +1,4 @@
-author: artynova
+author: Teeka
 book_id: "teekaspaste:teekaspastebook"
 default_branch: main
 github_repo: teekaspaste
@@ -8,11 +8,11 @@ hexdoc_plugin_classname: teekaspastePlugin
 java_lang:
   ext: java
   src: java
-java_package: io/github/artynova/teekaspaste
-mod_display_name: Hex Dummy
+java_package: io/teeka/teekaspaste
+mod_display_name: TeekasPaste
 modid: teekaspaste
 multiloader: true
-pages_url: https://artynova.github.io/teekaspaste
+pages_url: https://biolog-end.github.io/teekaspaste_web
 pattern_regex:
   regex: '(?P<is_per_world>register|registerPerWorld)\(HexPattern\.fromAngles\("(?P<signature>[qweasd]+)",\s*HexDir\.(?P<startdir>\w+)\),\s*"(?P<name>[^"]+)"?'
   per_world_value: registerPerWorld

@@ -8,8 +8,8 @@
     "Teeka"
   ],
   "contact": {
-    "homepage": "https://github.com/teeka/teekaspaste",
-    "sources": "https://github.com/teeka/teekaspaste"
+    "homepage": "https://github.com/biolog-end/teekaspaste",
+    "sources": "https://github.com/biolog-end/teekaspaste"
   },
   "license": "MIT",
   "icon": "assets/teekaspaste/icon.png",
@@ -30,10 +30,6 @@
     "fabric-datagen": [{
       "adapter": "kotlin",
       "value": "io.teeka.teekaspaste.fabric.datagen.FabricTeekasPasteDatagen"
-    }],
-    "modmenu": [{
-      "adapter": "kotlin",
-      "value": "io.teeka.teekaspaste.fabric.FabricTeekasPasteModMenu"
     }]
   },
   "mixins": [
@@ -46,10 +42,6 @@
     "fabric-api": ">=${versions.fabric_api}",
     "fabric-language-kotlin": ">=${versions.kotlin_fabric}",
     "architectury": ">=${versions.architectury}",
-    "hexcasting": ">=${versions.hexcasting}",
-    "cloth-config": ">=${versions.clothConfig}"
-  },
-  "suggests": {
-    "modmenu": ">=${versions.modMenu}"
+    "hexcasting": ">=${versions.hexcasting}"
   }
 }

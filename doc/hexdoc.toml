@@ -24,8 +24,8 @@ include = [
 ]
 
 [template.args]
-mod_name = "Hex Dummy"
-author = "FallingColors"
+mod_name = "TeekasPaste"
+author = "Teeka"
 show_landing_text = false
 
 [extra.hexcasting]
@@ -40,15 +40,15 @@ regex = "{^_pattern_regex}"
 
 [_common]
 src = "../common/src"
-java = "{src}/main/java/io/github/fallingcolors/teekaspaste"
-kotlin = "{src}/main/kotlin/io/github/fallingcolors/teekaspaste"
+java = "{src}/main/java/io/teeka/teekaspaste"
+kotlin = "{src}/main/kotlin/io/teeka/teekaspaste"
 
 [_fabric]
 src = "../fabric/src"
-java = "{src}/main/java/io/github/fallingcolors/teekaspaste/fabric"
-kotlin = "{src}/main/kotlin/io/github/fallingcolors/teekaspaste/fabric"
+java = "{src}/main/java/io/teeka/teekaspaste/fabric"
+kotlin = "{src}/main/kotlin/io/teeka/teekaspaste/fabric"
 
 [_forge]
 src = "../forge/src"
-java = "{src}/main/java/io/github/fallingcolors/teekaspaste/forge"
-kotlin = "{src}/main/kotlin/io/github/fallingcolors/teekaspaste/forge"
+java = "{src}/main/java/io/teeka/teekaspaste/forge"
+kotlin = "{src}/main/kotlin/io/teeka/teekaspaste/forge"

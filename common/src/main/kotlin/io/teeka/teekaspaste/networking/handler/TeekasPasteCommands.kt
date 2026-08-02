@@ -99,6 +99,12 @@ object TeekasPasteCommands {
                     1
                 }
             )
+            .then(Commands.literal("raw")
+                .executes { ctx ->
+                    ServerCommandHandlers.handleReadCommand(ctx.source.playerOrException, "raw")
+                    1
+                }
+            )
         )
 
         root.then(Commands.literal("r")
@@ -118,66 +124,55 @@ object TeekasPasteCommands {
                     1
                 }
             )
+            .then(Commands.literal("raw")
+                .executes { ctx ->
+                    ServerCommandHandlers.handleReadCommand(ctx.source.playerOrException, "raw")
+                    1
+                }
+            )
         )
 
 root.then(Commands.literal("doc")
             .executes { ctx ->
                 val player = ctx.source.playerOrException
                 val docText = """
-=== TEEKAS PASTE: COMPLETE DOCUMENTATION ===
-A powerful import/export tool for Hex Casting.
-Words in code are separated by spaces or commas. Line breaks are supported.
+=== TEEKASPASTE DOCUMENTATION ===
+Base commands: /teekaspaste, /ts, or /mg
 
-[ 🪄 COMMANDS & ALIASES ]
-Base command: /mg, /teekaspaste, or /ts
+READING
+/ts read                 Readable TeekasPaste output
+/ts read short           Compact TeekasPaste output
+/ts read hexpattern      One-iota-per-line TeekasPaste output
+/ts read raw             Raw directions and turn angles
 
-[ 📖 READING SPELLS ]
-/ts read [short | hexpattern] (or /ts r)
-  Reads the spell from the item in your main hand (Focus, Spellbook, Artifact, etc).
-  The output is sent to your chat in 'short' format and copied to your clipboard.
-  Formats to copy:
-  - (none): Beautifully formatted code with indents and brackets.
-  - short: Compact, single-line code without spaces.
-  - hexpattern: Special format compatible with the HexPattern mod/tool.
+WRITING AND CASTING
+/ts focus [name]         Create a Focus
+/ts artifact [name]      Create a charged Artifact
+/ts write [name]         Write to the item in your main hand
+/ts cast [name]          Queue the spell for casting
 
-[ ✍️ WRITING & CASTING ]
-Note: If [name] is provided, the spell is taken from your personal dictionary.
-      Otherwise, it is automatically read from your clipboard.
+If [name] is omitted, TeekasPaste reads from the clipboard. Otherwise it uses
+the named personal-dictionary entry.
 
-/ts f [name] (or /ts focus)
-  Creates a new Focus containing the spell.
-/ts a[name] (or /ts artifact)
-  Creates a new Artifact containing the spell. Automatically charges it with 640 Dust!
-/ts w [name] (or /ts write)
-  Writes the spell directly into the data holder item currently in your hand.
-/ts c [name] (or /ts cast)
-  Immediately queues and casts the spell from your clipboard/dictionary.
+SYNTAX
+Patterns: get_caster, hexcasting:get_caster, or EAST qweasd
+Numbers: 5.5; Numerical Reflection pattern: num_5
+Vectors: vec_1_2_3 (compact) or (1, 2, 3) (hexpattern)
+Lists: [get_caster, 5, [True, Null]]
+Strings: "hello", "line one\nline two", "quote: \"yes\""
+Masks: mask_v-v or Bookkeeper's Gambit: v-v
+Comments: // line comment or /* block comment */
 
-[ ⭕ MAGIC CIRCLES (RITUALS) ]
+In .hexpattern text, translated pattern names go one per line. Outer [ and ]
+around the entire spell are optional and do not add another nested list.
+
+OTHER COMMANDS
 /ts circle [name]
-  Gives you a set of individual Slates in your inventory containing the spell patterns.
-/ts circle_build <size> [name]
-  Automatically builds a flat 2D Magic Circle of Slates on the ground around you.
-  Leaves exactly one empty corner for you to place the Impetus (Activator).
-  If <size> is too small, the mod will calculate the required size automatically!
-/ts circle_3d_build <n> <m> <h> [name]
-  Builds an advanced 3D Magic Circle (a hollow cube of Slates).
-  Used for rituals that require constructing physical 3D objects or structures inside them.
-  Requires dimensions: N (width), M (length), H (height).
-
-[ 📚 PERSONAL DICTIONARY ]
+/ts circle_build <size>
+/ts circle_3d_build <n> <m> <h>
 /ts add <name>
-  Saves the current spell in your clipboard to your personal dictionary under <name>.
 /ts del <name>
-  Removes the specified spell from your personal dictionary.
-
-[ 📝 SYNTAX & EXAMPLES ]
-1. Normal Runes: Mind's Reflection, get_caster, or raw angles (EAST qweasd)
-2. Nested Lists: Use [ get_caster, print ] or curly brackets { }
-3. Numbers & Vectors: 5.5, (1.0, 2.0, 3.0), Numerical Reflection: 5
-4. Constants: True, False, Null
-5. Masks: mask_v-v, or Bookkeeper's Gambit: v-v
-6. Great Spells: <teleport/great> (Handled automatically)
+/ts dump
                 """.trimIndent()
                 
                 player.sendSystemMessage(net.minecraft.network.chat.Component.literal(docText).withStyle(net.minecraft.ChatFormatting.AQUA))

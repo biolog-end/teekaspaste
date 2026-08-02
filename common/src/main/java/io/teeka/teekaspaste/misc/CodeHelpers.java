@@ -67,7 +67,7 @@ public class CodeHelpers {
 
     public static void displayCode(ServerPlayer player, String code) {
         if (player == null || code == null) return;
-        var display = Component.translatable("hexparse.cmd.read.display", Component.literal(code).withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GREEN);
+        var display = Component.translatable("teekaspaste.cmd.read.display", Component.literal(code).withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GREEN);
         player.sendSystemMessage(wrapClickCopy(display, code));
     }
 

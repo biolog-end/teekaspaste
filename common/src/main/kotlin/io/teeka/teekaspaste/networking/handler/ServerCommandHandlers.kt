@@ -8,8 +8,8 @@ import at.petrak.hexcasting.common.lib.HexItems
 import at.petrak.hexcasting.xplat.IXplatAbstractions
 import at.petrak.hexcasting.api.misc.MediaConstants
 import io.teeka.teekaspaste.parsers.ParserMain
-import io.teeka.teekaspaste.parsers.HexDebugParser
-import io.teeka.teekaspaste.format.HexDebugFormat
+import io.teeka.teekaspaste.format.TeekasPastePatternFormat
+import io.teeka.teekaspaste.parsers.TeekasPastePatternParser
 import io.teeka.teekaspaste.casting.TeekaDictionarySavedData
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
@@ -20,6 +20,16 @@ import net.minecraft.ChatFormatting
 import io.teeka.teekaspaste.networking.msg.MsgSetClipboardS2C
 
 object ServerCommandHandlers {
+
+    private fun isEscaped(text: String, index: Int): Boolean {
+        var backslashes = 0
+        var cursor = index - 1
+        while (cursor >= 0 && text[cursor] == '\\') {
+            backslashes++
+            cursor--
+        }
+        return backslashes % 2 == 1
+    }
 
     private fun formatSpellPretty(rawCode: String): String {
         val code = io.teeka.teekaspaste.misc.StringProcessors.READ_DEFAULT.apply(rawCode)
@@ -32,7 +42,7 @@ object ServerCommandHandlers {
         for (i in code.indices) {
             val c = code[i]
             
-            if (c == '"' && (i == 0 || code[i - 1] != '\\')) {
+            if (c == '"' && !isEscaped(code, i)) {
                 inString = !inString
                 sb.append(c)
                 continue
@@ -103,7 +113,7 @@ object ServerCommandHandlers {
         val logMsg = "Command $actionName. Code received from ${if (code.isNotBlank()) "clipboard" else "dictionary ('$spellName')"}"
         player.sendSystemMessage(Component.literal(logMsg).withStyle(ChatFormatting.GRAY))
 
-        var parsedTag = HexDebugParser.tryParse(actualCode)
+        var parsedTag = TeekasPastePatternParser.tryParse(actualCode, player)
 
         if (parsedTag == null) {
             parsedTag = ParserMain.ParseCode(actualCode, player)
@@ -381,7 +391,8 @@ object ServerCommandHandlers {
                 val shortCode = io.teeka.teekaspaste.misc.StringProcessors.READ_DEFAULT.apply(rawCode)
                 
                 val formattedCode = when (format) {
-                    "hexpattern" -> HexDebugFormat.format(rootTag, player)
+                    "hexpattern" -> TeekasPastePatternFormat.format(rootTag, player)
+                    "raw" -> TeekasPastePatternFormat.formatRaw(rootTag, player)
                     "short" -> shortCode
                     else -> formatSpellPretty(shortCode)
                 }

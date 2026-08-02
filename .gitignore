@@ -1,3 +1,5 @@
+# gitignore universal template
+
 # hexdoc
 _site/
 _checkout/
@@ -18,6 +20,9 @@ out
 *.iws
 *.iml
 .idea
+
+# visual studio
+.vs/
 
 # gradle
 build
@@ -72,6 +77,8 @@ MANIFEST
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
+/build_*.txt
+/forge_build.txt
 
 # Unit test / coverage reports
 htmlcov/
@@ -190,6 +197,7 @@ dmypy.json
 cython_debug/
 
 .gradle/
+.gradle-user/
 build/
 */build/
 
@@ -233,3 +241,33 @@ Thumbs.db
 *.log
 *.swp
 local.properties
+
+# Local AI assistant state
+/.codex/
+/.agents/
+/.claude/
+/.cursor/
+/.continue/
+/.gemini/
+/.aider*
+
+# Local editor and language-server state
+/.vscode/
+*.code-workspace
+/.kotlin/
+/.architectury-loom-cache/
+*.tmp
+*.bak
+*.orig
+*~
+
+# JVM crash dumps and local Minecraft runtime files
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+/crash-reports/
+/.fabric/
+/usercache.json
+/usernamecache.json
+/server.properties
+/eula.txt

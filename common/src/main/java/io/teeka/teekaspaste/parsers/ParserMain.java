@@ -41,7 +41,7 @@ public class ParserMain {
         try {
             cutterResult = CodeCutter.splitCode(code);
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("teekaspaste.msg.parse_error", e.getLocalizedMessage()), e));
             cutterResult = CodeCutter.tryRecoverSplittedCode();
         }
         return ParseCode(cutterResult, caller);
@@ -77,10 +77,10 @@ public class ParserMain {
                         try {
                             var parsed = ParseSingleNode(frag);
                             if (parsed == null)
-                                caller.sendSystemMessage(Component.translatable("hexparse.msg.error.unknown_symbol", frag).withStyle(ChatFormatting.GOLD));
+                                caller.sendSystemMessage(Component.translatable("teekaspaste.msg.error.unknown_symbol", frag).withStyle(ChatFormatting.GOLD));
                             else if (parsed != IGNORED) stack.peek().add(parsed);
                         } catch (Throwable e) {
-                            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", frag, e.getLocalizedMessage()), e));
+                            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("teekaspaste.msg.parse_error_node", frag, e.getLocalizedMessage()), e));
                         }
                         break;
                 }
@@ -89,7 +89,7 @@ public class ParserMain {
                 throw new RuntimeException("Unclosed bracket [");
             }
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("teekaspaste.msg.parse_error", e.getLocalizedMessage()), e));
             // try fix data anyway
             while (stack.size() > 1) {
                 var sub = IotaFactory.makeList(stack.pop());
@@ -160,7 +160,7 @@ public class ParserMain {
             }
             return FallbackBinaryParser.NBT2STR.INSTANCE.parse(node);
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", node, e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("teekaspaste.msg.parse_error_node", node, e.getLocalizedMessage()), e));
             return "ERROR";
         }
     }

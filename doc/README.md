@@ -1,8 +1,8 @@
 # hexdoc-teekaspaste
 
-Python web book docgen and [hexdoc](https://pypi.org/project/hexdoc) plugin for Hex Dummy.
+Python web book docgen and [hexdoc](https://pypi.org/project/hexdoc) plugin for TeekasPaste.
 
-Hex Dummy addon for Hex Casting
+TeekasPaste documentation site.
 
 ## Version scheme
 
@@ -32,7 +32,7 @@ source .venv/bin/activate  # everything else
 For local testing, create a file called `.env` in the repo root following this template:
 
 ```sh
-GITHUB_REPOSITORY=FallingColors/teekaspaste
+GITHUB_REPOSITORY=biolog-end/teekaspaste
 GITHUB_SHA=main
 GITHUB_PAGES_URL=https://github.com/teeka/teekaspaste
 ```

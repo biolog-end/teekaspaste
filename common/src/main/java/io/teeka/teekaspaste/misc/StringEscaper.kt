@@ -12,40 +12,27 @@ class StringEscaper {
 
 
         fun unescape(string: String): String {
-            val unescapedString = StringBuilder()
-            var currentPartStartIndex = 0
-
-
-            // node.length() - 1 so that the charAt(index + 1) is always safe
+            val result = StringBuilder()
             var index = 0
-            while (index < string.length - 1) {
-                if (string[index] == '\\') {
-                    unescapedString.append(string, currentPartStartIndex, index)
-                    unescapedString.append(
-                        when (string[index + 1]) {
-                            'n' -> '\n'
-                            'r' -> '\r'
-                            '\\' -> '\\'
-                            '"' -> '"'
-                            else -> throw IllegalArgumentException("invalid escape sequence")
-                        }
-                    )
-                    currentPartStartIndex = index + 2
-                    // skip the escaped char
-                    index++
+            while (index < string.length) {
+                val current = string[index++]
+                if (current != '\\') {
+                    result.append(current)
+                    continue
                 }
-                index++
+
+                require(index < string.length) { "illegal escape pattern, trailing backslash" }
+                result.append(
+                    when (val escaped = string[index++]) {
+                        'n' -> '\n'
+                        'r' -> '\r'
+                        '\\' -> '\\'
+                        '"' -> '"'
+                        else -> throw IllegalArgumentException("invalid escape sequence: \\$escaped")
+                    }
+                )
             }
-
-            unescapedString.append(string, currentPartStartIndex, string.length)
-
-            require(!(
-                        string[string.length - 1] == '\\'
-                        && string.getOrNull(string.length - 2) != '\\'
-                    )) { "illegal escape pattern, trailing backslash" }
-
-
-            return unescapedString.toString()
+            return result.toString()
         }
     }
 }

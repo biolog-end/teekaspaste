@@ -10,5 +10,5 @@ pluginManagement {
     }
 }
 
-rootProject.name = "Hex Dummy"
+rootProject.name = "TeekasPaste"
 include("common", "fabric", "forge")

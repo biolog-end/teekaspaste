@@ -55,7 +55,6 @@ teekaspasteModDependencies {
 
     // CurseForge/Modrinth mod dependency metadata
     requires("architectury-api")
-    requires("cloth-config")
     requires(curseforge = "hexcasting", modrinth = "hex-casting")
     requires("kotlin-for-forge")
 }
@@ -75,7 +74,8 @@ dependencies {
     modLocalRuntime(libs.caelus)
     modLocalRuntime(libs.inline.forge) { isTransitive = false }
 
-    modApi(libs.clothConfig.forge)
+    // not used by this mod, but Hex Casting needs it in the dev runtime
+    modLocalRuntime(libs.clothConfig.forge)
 
     libs.mixinExtras.common.also {
         compileOnly(it)

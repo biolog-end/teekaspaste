@@ -3,7 +3,6 @@ package io.teeka.teekaspaste
 import net.minecraft.resources.ResourceLocation
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
-import io.teeka.teekaspaste.config.TeekasPasteServerConfig
 import io.teeka.teekaspaste.networking.TeekasPasteNetworking
 
 object TeekasPaste {
@@ -16,13 +15,12 @@ object TeekasPaste {
     fun id(path: String) = ResourceLocation(MODID, path)
 
     fun init() {
-        TeekasPasteServerConfig.init()
         io.teeka.teekaspaste.parsers.ParserMain.init() // Initialize the parser
         TeekasPasteNetworking.init()
         io.teeka.teekaspaste.networking.handler.TeekasPasteCommands.register()
     }
 
     fun initServer() {
-        TeekasPasteServerConfig.initServer()
+        // dedicated-server-only setup goes here
     }
 }

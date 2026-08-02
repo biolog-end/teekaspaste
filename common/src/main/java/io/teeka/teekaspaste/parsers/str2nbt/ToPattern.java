@@ -1,6 +1,9 @@
 package io.teeka.teekaspaste.parsers.str2nbt;
 
 import at.petrak.hexcasting.api.casting.math.HexDir;
+import at.petrak.hexcasting.api.mod.HexTags;
+import at.petrak.hexcasting.api.utils.HexUtils;
+import at.petrak.hexcasting.common.casting.PatternRegistryManifest;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import io.teeka.teekaspaste.parsers.IPlayerBinder;
 import io.teeka.teekaspaste.parsers.IotaFactory;
@@ -29,6 +32,10 @@ public class ToPattern implements IStr2Nbt {
         var registry = IXplatAbstractions.INSTANCE.getActionRegistry();
         if (registry == null) return;
         for (var entry : registry.entrySet()) {
+            // Great spells receive a different pattern for every world. Their
+            // prototypes are only used to generate it, so never expose those
+            // prototypes through the regular action parser.
+            if (HexUtils.isOfTag(registry, entry.getKey(), HexTags.Actions.PER_WORLD_PATTERN)) continue;
             var id = entry.getKey().location();
             var are = entry.getValue();
             var shortName = id.getPath();
@@ -71,6 +78,26 @@ public class ToPattern implements IStr2Nbt {
 
         @Override
         public void BindPlayer(ServerPlayer p) {
+            target.clear();
+
+            var registry = IXplatAbstractions.INSTANCE.getActionRegistry();
+            if (registry == null || p.getServer() == null) return;
+
+            var overworld = p.getServer().overworld();
+            for (var entry : registry.entrySet()) {
+                var key = entry.getKey();
+                if (!HexUtils.isOfTag(registry, key, HexTags.Actions.PER_WORLD_PATTERN)) continue;
+
+                // This reads Hexcasting's SavedData, which preserves the actual
+                // generated pattern for this particular world.
+                var pattern = PatternRegistryManifest.getCanonicalStrokesPerWorld(key, overworld);
+                if (pattern == null) continue;
+
+                var id = key.location();
+                var nbt = IotaFactory.makePattern(pattern.anglesSignature(), pattern.getStartDir());
+                target.put(id.getPath(), nbt);
+                target.put(id.toString(), nbt);
+            }
         }
     }
 }

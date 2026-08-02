@@ -1,6 +1,5 @@
 package io.teeka.teekaspaste.parsers
 
-import io.teeka.teekaspaste.config.TeekasPasteServerConfig
 import io.teeka.teekaspaste.misc.StringEscaper
 import java.util.regex.Pattern
 
@@ -102,18 +101,17 @@ object CodeCutter {
 
     private fun consumeString(code: String): Pair<String, String> {
         var index = 1 // skip first '"'
-        while (code[index] != '"') {
-            if (code[index] == '\\') {
-                index++ // skip any escaped character '"'
+        while (index < code.length) {
+            when (code[index]) {
+                '"' -> return Pair(code.substring(0..index), code.substring(index + 1))
+                '\\' -> {
+                    index++
+                    if (index >= code.length) break
+                }
             }
             index++
-
-            if (index >= code.length) {
-                throw IllegalArgumentException("unclosed string literal: $code")
-            }
         }
-
-        return Pair(code.substring(0..index), code.substring(index + 1))
+        throw IllegalArgumentException("unclosed string literal: $code")
     }
 
     private fun consumeComment(code: String, commentsToIota: Boolean): Pair<String?, String> {
@@ -147,7 +145,7 @@ object CodeCutter {
             if (token != null) {
                 if (newLineThisTurn) {
                     seqNewLineCount++
-                    if (seqNewLineCount > 5) { // HexParseConfig.getMaxBlankLineCount()
+                    if (seqNewLineCount > 5) {
                         // replace last indent instead of dropping this one
                         if (list.isEmpty()) token = null
                         else list.removeLastOrNull()

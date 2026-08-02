@@ -1,78 +1,95 @@
 # TeekasPaste
 
-**The Ultimate Import/Export & Automation Tool for Hex Casting!**
+TeekasPaste is a clipboard import/export and spell automation mod. It can turn text into spells, copy spells back to text, build magic circles, create spell items, and keep a personal in-game dictionary.
 
-Tired of manually drawing complex spells block by block? Want to easily share your Hex Casting spells on Discord or save them in Notepad? **TeekasPaste** is a powerful quality-of-life addon for Hex Casting that allows you to seamlessly transfer spells between your system clipboard and the game, automatically build Magic Circles, instantly craft Artifacts, and much more!
+The current source tree targets Minecraft 1.20.1 and builds separate Fabric and Forge jars.
 
----
+## Features
 
-### Key Features
+- Import spells from the system clipboard.
+- Export spells in readable, compact, raw, or TeekasPaste `.hexpattern` form.
+- Create Foci and Artifacts, write to supported items, or queue a cast.
+- Build flat and three-dimensional slate circles.
+- Save and reuse named spells in a personal dictionary.
+- Preserve supported registered iota types when their defining provider is installed.
 
-* **Seamless Clipboard Import/Export:** Copy a spell text from anywhere (Discord, browser, text editor) and instantly turn it into a Focus, Artifact, or cast it!
-* **Auto-Building Magic Circles:** Automatically generate 2D and 3D ritual circles (Slates) in the world from your clipboard with a single command.
-* **Smart Parser:** Understands raw angles (`EAST qweasd`), translated pattern names (`Mind's Reflection`, `get_caster`), numbers (`5.5`), vectors `(1, 2, 3)`, booleans, and masks!
-* **Multiple Formats:** Export spells in `pretty` (beautifully indented), `short` (compact, one-line), or `hexpattern` (HexDebug compatible) formats.
-* **Personal Dictionary:** Save your favorite spells directly in the game to use them anytime without minimizing Minecraft.
-* **Massive Addon Compatibility:** Natively parses and understands iotas from *MoreIotas*, *Hexal*, *Hexcellular*, *Hexpose*, *Oneironaut*, and *Ephemera*.
+## Commands
 
----
+Base commands: `/teekaspaste`, `/ts`, and `/mg`.
 
-### Commands
-*Base commands: `/teekaspaste`, `/ts`, or `/mg`.*
+- `/ts read` or `/ts r` — copy the spell in the main-hand item using readable formatting.
+- `/ts read short` — copy compact, single-line TeekasPaste code.
+- `/ts read hexpattern` — copy the TeekasPaste line-based `.hexpattern` format.
+- `/ts read raw` — copy every pattern as its starting direction and raw turn angles.
+- `/ts focus [name]` or `/ts f [name]` — create a Focus from the clipboard or a dictionary entry.
+- `/ts artifact [name]` or `/ts a [name]` — create a charged Artifact.
+- `/ts write [name]` or `/ts w [name]` — write the spell to the supported item in the main hand.
+- `/ts cast [name]` or `/ts c [name]` — queue the spell for casting.
+- `/ts circle [name]` — create individual patterned Slates.
+- `/ts circle_build <size>` — build a flat slate circle.
+- `/ts circle_3d_build <n> <m> <h>` — build a three-dimensional slate path.
+- `/ts add <name>` and `/ts del <name>` — manage the personal dictionary.
+- `/ts doc` — print this syntax summary in game and copy it to the clipboard.
+- `/ts dump` — copy all registered pattern names and code identifiers.
 
-#### 📖 Reading Spells
-* `/ts read` (or `/ts r`) — Reads the spell from the item in your main hand (Focus, Spellbook, etc.), copies it to your clipboard with beautiful indentation, and prints a short version in chat to prevent spam.
-* `/ts read short` — Copies the spell as a compact, single-line string.
-* `/ts read hexpattern` — Copies the spell in a format fully compatible with the **.hexpattern / HexDebug** tools (e.g., `Numerical Reflection: 5`, `Bookkeeper's Gambit: v-v`).
+## Syntax
 
-![Convert spell to text and write it to the notepad. gif](https://cdn.modrinth.com/data/cached_images/9f5cb81f6c88c9fcafa7e9c008c0dd6cd1147965.gif)
+### Compact TeekasPaste syntax
 
-#### ✍️ Writing & Casting
-*If `[name]` is provided, the spell is loaded from your Personal Dictionary. Otherwise, it is automatically read from your system clipboard.*
-* `/ts focus [name]` (`/ts f`) — Gives you a new Focus containing the spell.
-* `/ts artifact [name]` (`/ts a`) — Gives you a new Artifact containing the spell. **Automatically charges it with 640 Dust!**
-* `/ts write [name]` (`/ts w`) — Writes the spell directly into the data-holder item in your hand (focus, artifact, ect.).
-* `/ts cast [name]` (`/ts c`) — Instantly queues and casts the spell.
+Separate values with commas, spaces, or line breaks.
 
-![Convert text to spell and from the notepad. gif](https://cdn.modrinth.com/data/cached_images/b3c6967136555f6f278e320b404c8ed246f5b09b.gif)
-
-#### ⭕ Magic Circles (Ritual Auto-Builders)
-* `/ts circle [name]` — Gives you a set of individual Slates in your inventory containing the spell patterns.
-* `/ts circle_build <size> [name]` — Automatically builds a flat 2D Magic Circle of Slates on the ground around you. Leaves exactly one empty corner for your Impetus (Activator). If the `<size>` is too small, it will calculate the correct size automatically!
-* `/ts circle_3d_build <n> <m> <h> [name]` — Builds an advanced 3D Magic Circle (a hollow cube of Slates) of the specified dimensions. Perfect for rituals that require constructing physical 3D objects inside them!
-
-![Convert text to 3d spell circle, gif](https://cdn.modrinth.com/data/cached_images/1d9d2ce5ca4a769234bd8bacfc7b40e0fa810409.gif)
-
-#### 📚 Personal Dictionary & Utilities
-* `/ts add <name>` — Saves the spell currently in your clipboard to your personal dictionary.
-* `/ts del <name>` — Removes a spell from your dictionary.
-* `/ts doc` — Prints a quick syntax guide to chat and copies it to your clipboard.
-* `/ts dump` — Copies a list of all registered patterns (in-game name -> code name) to your clipboard.
-
----
-
-### Syntax Examples
-
-You can write your spells using human-readable text. The parser is smart enough to understand commas, spaces, line breaks, and comments!
-
-**Example (Short):**
 ```text
 get_caster, num_5, blink
 ```
 
-**Example (Pretty with nested lists and comments):**
+Patterns may be written as a registered code name such as `get_caster`, as a namespaced identifier such as `namespace:pattern_id`, or as raw angles such as `_qweasd`. The explicit direction form `EAST qweasd` is accepted by the line-based format.
+
+- Number iota: `5`, `-2.5`, or `1e3`
+- Numerical Reflection pattern: `num_5`
+- Vector in compact syntax: `vec_1_2_3`
+- Boolean and null values: `True`, `False`, `Null`
+- Mask pattern: `mask_v-v`
+- Nested list: `[get_caster, 5, [True, Null]]`
+- String: `"hello"`, `"line one\nline two"`, or `"quote: \"yes\""`
+- Comments: `// line comment` or `/* block comment */`
+
+String iotas are accepted when the installed game setup provides the registered string iota type. Empty strings and escaped quotes are supported.
+
+The symbols `(` and `)` are aliases for the Introspection and Retrospection patterns. They are not list delimiters; use square brackets for literal nested lists.
+
+### TeekasPaste `.hexpattern` syntax
+
+This form places one iota on each line and accepts translated pattern names, numbers, vectors, constants, masks, raw directions, strings, and nested square-bracket lists.
+
 ```text
-(
-    get_caster,
-    print             // prints caster to chat
-)
-eval
+[
+    Mind's Reflection
+    Compass' Purification
+    Numerical Reflection: 5
+    Bookkeeper's Gambit: v-
+    (1, 2, 3)
+    [True, "hello"]
+]
 ```
 
-**Example (HexPattern compatibility):**
-```text
-Mind's Reflection
-Compass' Purification
-Numerical Reflection: 5
-Bookkeeper's Gambit: v-
+The outer square brackets are optional. When present, TeekasPaste treats them as the spell container instead of inserting an extra nested list. This allows clipboard exports that wrap the whole spell in `[` and `]` to be pasted directly.
+
+The compact format is intended for hand-written TeekasPaste code and stable registry identifiers. The `.hexpattern` format is intended for readable clipboard exchange and therefore accepts localized display names and one-iota-per-line layout.
+
+### Raw pattern export
+
+`/ts read raw` writes every pattern as `START_DIRECTION angles`, for example
+`EAST qweasd`. Lists and non-pattern iotas remain in TeekasPaste syntax, so the
+export can be pasted back into a TeekasPaste command without losing the starting
+direction.
+
+## Building
+
+Run the release build from the repository root:
+
+```powershell
+$env:RELEASE='true'
+.\gradlew.bat :fabric:build :forge:build --no-daemon --console=plain
 ```
+
+The release jars are written to `fabric/build/libs` and `forge/build/libs`.
